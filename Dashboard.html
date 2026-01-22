@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #d3bb93;
+            --card-color: #406a18;
+            --primary-color: #dbbe8e;
+            --text-color: #f6f3ed;
+            --text-secondary: #e9d9bd;
+            --shadow: 0 4px 8px rgba(0,0,0,0.4);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .navbar {
+            width: 100%;
+            background:#406a18;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+        }
+
+        .navbar span {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 1.2em;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-color);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .card p {
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .small {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .chart-box {
+            background: var(--card-color);
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <img src="LOGO.png">
+            <span>REVAMP TEAM (RoboGreen)</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="description.html">Description</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+
+        <h1 style="text-align:center; color:#553f1c;">Dashboard</h1>
+
+        <!-- CARDS -->
+        <div class="card-grid">
+
+            <div class="card">
+                <h3><i class="fas fa-robot"></i> Status</h3>
+                <p id="robot-status">--</p>
+                <div class="small">Robot activity</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-exclamation-triangle"></i> Collision</h3>
+                <p id="collision">--</p>
+                <div class="small">Obstacle detection</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-water"></i> Soil Moisture 1</h3>
+                <p id="moisture1">--</p>
+                <div class="small">%</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-water"></i> Soil Moisture 2</h3>
+                <p id="moisture2">--</p>
+                <div class="small">%</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-seedling"></i> Grass Height</h3>
+                <p id="grass-height">--</p>
+                <div class="small">cm</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-cut"></i> Can Cut Branch?</h3>
+                <p id="can-cut">--</p>
+                <div class="small">Blade status</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-clock"></i> Last Action</h3>
+                <p id="last-action">--</p>
+                <div class="small">Recent event</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-location-arrow"></i> Latitude</h3>
+                <p id="gps-lat">--</p>
+                <div class="small">GPS latitude</div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fas fa-location-arrow"></i> Longitude</h3>
+                <p id="gps-lng">--</p>
+                <div class="small">GPS longitude</div>
+            </div>
+
+        </div>
+
+        <!-- MAP -->
+        <div class="chart-box">
+            <h2>Robot Path — Google Maps</h2>
+            <div id="googleMap" style="width:100%; height:350px; border-radius:12px;"></div>
+        </div>
+
+    </div>
+
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://console.firebase.google.com/u/1/project/robotgreen-d85c3/database/robotgreen-d85c3-default-rtdb/data/~2F"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyCz-5mqo_1X_zgUhgjMoV1DshbcLW1DEao",
+    authDomain: "robotgreen-d85c3.firebaseapp.com",
+    databaseURL: "https://robotgreen-d85c3-default-rtdb.firebaseio.com",
+    projectId: "robotgreen-d85c3",
+    storageBucket: "robotgreen-d85c3.appspot.com",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// تحديث الداشبورد
+function set(id, value, unit="") {
+    let el = document.getElementById(id);
+    if (el) el.innerText = value != null ? value + unit : "--";
+}
+
+// بيانات الروبوت
+db.ref("robot").on("value", snapshot => {
+    const r = snapshot.val();
+    if (!r) return;
+
+    set("robot-status", r.status);
+    set("last-action", r.lastAction);
+    set("can-cut", r.canCut ? "Yes" : "No");
+    set("collision", r.collision ? "Yes" : "No");
+
+    set("gps-lat", r.lat);
+    set("gps-lng", r.lng);
+
+    // تحديث موقع الروبوت على الخريطة
+    if (window.robotMarker && r.lat && r.lng) {
+        const pos = { lat: r.lat, lng: r.lng };
+        robotMarker.setPosition(pos);
+        map.setCenter(pos);
+    }
+});
+
+// بيانات الحساسات الثابتة
+db.ref("sensors").on("value", snapshot => {
+    const s = snapshot.val();
+    if (!s) return;
+
+    set("moisture1", s.moisture1, "%");
+    set("moisture2", s.moisture2, "%");
+    set("grass-height", s.grassHeight, " cm");
+});
+</script>
+
+<script async 
+src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB33TgUNkO-2oheyPYhgSpXKDPPSYB5kOo&callback=initMap">
+</script>
+
+<script>
+function initMap() {
+    const defaultPos = { lat: 24.7136, lng: 46.6753 };
+
+    window.map = new google.maps.Map(document.getElementById("googleMap"), {
+        zoom: 16,
+        center: defaultPos
+    });
+
+    window.robotMarker = new google.maps.Marker({
+        position: defaultPos,
+        map,
+        icon: "https://maps.google.com/mapfiles/ms/icons/green-dot.png"
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "robot": {
+    "grassHeight": 12,
+    "moisture": 45,
+    "canCut": true,
+    "lastAction": "Finished cut",
+    "lat": 24.713601,
+    "lng": 46.675345,
+    "path": [
+      { "lat": 24.713600, "lng": 46.675300 },
+      { "lat": 24.713610, "lng": 46.675320 }
+    ]
+  }
+}
+

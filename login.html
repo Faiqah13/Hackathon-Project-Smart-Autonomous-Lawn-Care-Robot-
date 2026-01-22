@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #d3bb93;
+            --card-color: #406a18;
+            --primary-color: #dbbe8e;
+            --text-color: #f6f3ed;
+            --shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding-bottom: 150px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        .navbar {
+            width: 100%;
+            background:#406a18;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(254, 252, 250, 0.15);
+        }
+
+        .navbar .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo-box img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .navbar .logo-box span {
+            font-size: 30px;
+            font-weight: bold;
+            color:#dbbe8e;
+            letter-spacing: 1px;
+        }
+
+        .navbar .nav-links a {
+            color:#dbbe8e;
+            font-size: 1.15em;
+            text-decoration: none;
+            margin-left: 18px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            background: #ffffffcc;
+            color: #554833;
+        }
+
+        /* TITLE */
+        header h1 {
+            text-align: center;
+            margin: 40px 0 10px;
+            font-size: 2.8em;
+            color:#553f1c;
+        }
+
+        
+
+        /* ---------------- LOGIN CARD ---------------- */
+        .page-content {
+            background-color: var(--card-color);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .login-card {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        input[type="text"], 
+        input[type="password"] {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            background-color: #2d4014;
+            border: 1px solid #8f7e5c;
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1.1em;
+        }
+
+        .login-card button {
+            width: 90%;
+            background-color: #dbbe8e;
+            color: #4e3e21;
+            padding: 14px 20px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .login-card button:hover {
+            background-color: #f0e0c4;
+        }
+
+        /* ---------------- ANIMATION AREA ---------------- */
+        .grass-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: url('https://i.imgur.com/5cL0OaJ.png');
+            background-size: cover;
+            background-position: bottom;
+        }
+
+        .robot {
+            width: 120px;
+            height: 120px;
+            background: url('https://i.imgur.com/Y9Xy8zE.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            position: absolute;
+            bottom: 5px;
+            left: 20px;
+            animation: robot-walk 12s linear infinite;
+        }
+
+        @keyframes robot-walk {
+            0%   { left: 20px; transform: scaleX(1); }
+            45%  { left: calc(100% - 140px); transform: scaleX(1); }
+            50%  { transform: scaleX(-1); }
+            95%  { left: 20px; transform: scaleX(-1); }
+            100% { transform: scaleX(1); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo-box">
+            <img src="LOGO.png" alt="Team Logo">
+            <span>REVAMP TEAM (RoboGreen)</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="description.html">Description</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <header>
+            <h1>System Access</h1>
+        </header>
+
+        <section class="page-content login-card">
+            <h2><i class="fas fa-lock"></i> User Login</h2>
+
+            <form id="login-form">
+                <div><input type="text" id="username" placeholder="Username" required></div>
+                <div><input type="password" id="password" placeholder="Password" required></div>
+                <button type="submit">Sign In</button>
+            </form>
+
+            <p style="margin-top: 20px; color: #1a1207;">Note: This is a simulated login. Use any credentials.</p>
+        </section>
+    </div>
+
+    <!-- LOGIN SCRIPT -->
+    <script>
+        document.getElementById("login-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            if (username.value && password.value) {
+                alert("Login successful!");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Please fill in all fields.");
+            }
+        });
+    </script>
+
+   
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Description</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+       :root {
+            --bg-color: #d3bb93;
+            --card-color: #406a18;
+            --primary-color: hsl(106, 15%, 22%);
+            --text-color: #f6f3ed;
+            --text-secondary: #423318;
+            --shadow: 0 4px 8px rgba(233, 229, 224, 0.4);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        .navbar {
+            width: 100%;
+            background:#406a18;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(254, 252, 250, 0.15);
+        }
+
+        .navbar .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo-box img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .navbar .logo-box span {
+            font-size: 30px;
+            font-weight: bold;
+            color:#dbbe8e;
+            letter-spacing: 1px;
+        }
+
+        .navbar .nav-links a {
+            color:#dbbe8e;
+            font-size: 1.15em;
+            text-decoration: none;
+            margin-left: 18px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            background: #ffffffcc;
+            color: #554833;
+        }
+
+        /* TITLE */
+        header h1 {
+            text-align: center;
+            margin: 40px 0 10px;
+            font-size: 2.8em;
+            color:#553f1c;
+        }
+
+        /* ---------------- CONTENT ---------------- */
+        .page-content {
+            background-color: var(--card-color);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        /* الصناديق الجديدة */
+        .section-box {
+            background: rgba(255,255,255,0.08);
+            padding: 25px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #dbbe8e;
+        }
+
+        .section-box h2 {
+            color: #dbbe8e;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .section-box p,
+        .section-box ul {
+            color: #f6f3ed;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .section-box ul li {
+            margin-bottom: 8px;
+        }
+
+        .image-box {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .image-box img {
+            width: 55%;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .image-box img {
+                width: 100%;
+            }
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        footer {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 20px;
+            text-align: center;
+            color:#dbbe8e;
+            border-top: 1px solid rgba(255,255,255,0.15);
+        }
+
+        footer p {
+            margin: 6px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo-box">
+            <img src="LOGO.png" alt="Team Logo"> 
+            <span>REVAMP TEAM (RoboGreen)</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="description.html">Description</a>
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <header>
+            <h1>About RoboGreen</h1>
+        </header>
+
+        <section class="page-content">
+
+            <!-- وصف الفكرة -->
+            <div class="section-box">
+                <h2>What is RoboGreen?</h2>
+                <p>
+                    RoboGreen is an autonomous smart robot designed to maintain public walkways and 
+                    green areas through precise grass trimming, branch cutting, and environmental monitoring.  
+                    Using advanced sensors, it analyzes soil moisture, plant height, and nearby obstacles—
+                    enabling fully automated operation without human intervention.
+                </p>
+            </div>
+
+            <!-- المشكلة -->
+            <div class="section-box">
+                <h2>The Problem</h2>
+                <p>Public agencies face several challenges in landscape maintenance:</p>
+
+                <ul>
+                    <li>Labor shortages for field maintenance tasks.</li>
+                    <li>High operational and supervision costs.</li>
+                    <li>Inconsistent trimming quality across large areas.</li>
+                    <li>Unnecessary water usage due to non-measured irrigation cycles.</li>
+                </ul>
+            </div>
+
+            <!-- الحل -->
+            <div class="section-box">
+                <h2>How RoboGreen Solves It</h2>
+
+                <ul>
+                    <li><strong>Automated Cutting:</strong> Performs trimming with no need for manual labor.</li>
+                    <li><strong>Smart Moisture Detection:</strong> Prevents over-watering and saves resources.</li>
+                    <li><strong>Precise Height Monitoring:</strong> Cuts only when needed.</li>
+                    <li><strong>Live Dashboard:</strong> Sends real-time updates for tracking and management.</li>
+                    <li><strong>Cost Reduction:</strong> Minimizes field visits and workforce dependency.</li>
+                </ul>
+            </div>
+
+            <!-- صورة -->
+            <div class="image-box">
+                <img src="robot.jpeg" alt="RoboGreen Robot">
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p><strong>REVAMP TEAM</strong></p>
+            <p>Support: +966 500000000</p>
+            <p>© 2025 All Rights Reserved</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
